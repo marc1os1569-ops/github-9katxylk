@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Effetto Scroll Laterale</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: sans-serif;
+        background: #111;
+        color: #fff;
+        min-height: 200vh; /* sufficiente per scroll con 2 foto per lato */
+      }
+
+      /* Contenitore foto laterali */
+      .side {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 20%; /* larghezza colonna laterale */
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+        pointer-events: none; /* non blocca lo scroll */
+      }
+
+      .left {
+        left: 0;
+      }
+      .right {
+        right: 0;
+      }
+
+      /* Foto laterali più lunghe */
+      .side img {
+        width: 30em;
+        height: 200em;
+        margin: 100px;
+        gap: 10em; /* altezza aumentata */
+        opacity: 0;
+        transform: translateY(80px);
+        transition: all 1s ease;
+        border-radius: 15px;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6);
+      }
+
+      .side img.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Contenuto centrale */
+      .content {
+        margin: 0 auto;
+        max-width: 600px;
+        padding: 50px;
+        font-size: 1.5rem;
+        line-height: 1.8;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Colonna sinistra -->
+    <div class="side left">
+      <img src="https://picsum.photos/id/1011/400/600" alt="foto 1" />
+      <img src="https://picsum.photos/id/1015/400/600" alt="foto 2" />
+    </div>
+
+    <!-- Colonna destra -->
+    <div class="side right">
+      <img src="https://picsum.photos/id/1025/400/600" alt="foto 3" />
+      <img src="https://picsum.photos/id/1031/400/600" alt="foto 4" />
+    </div>
+
+    <!-- Contenuto centrale -->
+    <div class="content">
+      <h1>Scorri la pagina 👇</h1>
+      <p>
+        Qui puoi scrivere il contenuto del tuo sito. Le immagini laterali
+        compariranno man mano che scorri con effetto fade + slide.
+      </p>
+      <p>
+        Puoi aggiungere altro testo, sezioni o immagini centrali. Le foto ai
+        lati restano in colonna e si animano quando entrano nello schermo.
+      </p>
+      <p>
+        Prova a scorrere fino in fondo alla pagina per vedere tutte le immagini.
+      </p>
+    </div>
+
+    <script>
+      const imgs = document.querySelectorAll('.side img');
+
+      function checkScroll() {
+        const triggerBottom = window.innerHeight * 0.8;
+
+        imgs.forEach((img) => {
+          const imgTop = img.getBoundingClientRect().top;
+          if (imgTop < triggerBottom) {
+            img.classList.add('show');
+          } else {
+            img.classList.remove('show');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', checkScroll);
+      checkScroll();
+    </script>
+  </body>
+</html>
